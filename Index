@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карта участков</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    text-align:center;
+    margin:20px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(10,60px);
+    gap:5px;
+    justify-content:center;
+}
+
+.plot{
+    width:60px;
+    height:60px;
+    border-radius:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+}
+
+.free{
+    background:#28a745;
+}
+
+.reserve{
+    background:#ffc107;
+    color:black;
+}
+
+.sold{
+    background:#dc3545;
+}
+
+.legend{
+    margin:20px;
+}
+
+.legend span{
+    margin:0 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Карта участков</h1>
+
+<div class="legend">
+    <span>🟩 Свободен</span>
+    <span>🟨 Бронь</span>
+    <span>🟥 Продан</span>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+
+const plots = [
+{id:1,status:'free'},
+{id:2,status:'free'},
+{id:3,status:'sold'},
+{id:4,status:'reserve'},
+{id:5,status:'free'},
+{id:6,status:'free'},
+{id:7,status:'sold'},
+{id:8,status:'free'},
+{id:9,status:'reserve'},
+{id:10,status:'free'},
+
+{id:11,status:'free'},
+{id:12,status:'free'},
+{id:13,status:'free'},
+{id:14,status:'sold'},
+{id:15,status:'free'},
+{id:16,status:'reserve'},
+{id:17,status:'free'},
+{id:18,status:'free'},
+{id:19,status:'sold'},
+{id:20,status:'free'},
+
+{id:21,status:'free'},
+{id:22,status:'free'},
+{id:23,status:'reserve'},
+{id:24,status:'free'},
+{id:25,status:'sold'},
+{id:26,status:'free'},
+{id:27,status:'free'},
+{id:28,status:'free'},
+{id:29,status:'reserve'},
+{id:30,status:'free'},
+
+{id:31,status:'free'},
+{id:32,status:'sold'},
+{id:33,status:'free'},
+{id:34,status:'free'},
+{id:35,status:'free'},
+{id:36,status:'reserve'},
+{id:37,status:'free'},
+{id:38,status:'sold'},
+{id:39,status:'free'},
+{id:40,status:'free'},
+
+{id:41,status:'free'},
+{id:42,status:'free'},
+{id:43,status:'free'},
+{id:44,status:'reserve'},
+{id:45,status:'free'},
+{id:46,status:'sold'},
+{id:47,status:'free'},
+{id:48,status:'free'},
+{id:49,status:'free'},
+{id:50,status:'reserve'},
+
+{id:51,status:'free'},
+{id:52,status:'free'},
+{id:53,status:'sold'},
+{id:54,status:'free'},
+{id:55,status:'free'},
+{id:56,status:'free'},
+{id:57,status:'reserve'},
+{id:58,status:'free'},
+{id:59,status:'sold'},
+{id:60,status:'free'},
+
+{id:61,status:'free'},
+{id:62,status:'reserve'},
+{id:63,status:'free'},
+{id:64,status:'free'},
+{id:65,status:'sold'},
+{id:66,status:'free'},
+{id:67,status:'free'},
+{id:68,status:'free'},
+{id:69,status:'reserve'},
+{id:70,status:'free'},
+
+{id:71,status:'sold'},
+{id:72,status:'free'},
+{id:73,status:'free'},
+{id:74,status:'reserve'},
+{id:75,status:'free'},
+{id:76,status:'free'},
+{id:77,status:'sold'},
+{id:78,status:'free'},
+{id:79,status:'free'},
+{id:80,status:'free'},
+
+{id:81,status:'free'},
+{id:82,status:'free'},
+{id:83,status:'reserve'},
+{id:84,status:'free'},
+{id:85,status:'sold'},
+{id:86,status:'free'},
+{id:87,status:'free'},
+{id:88,status:'free'},
+{id:89,status:'reserve'},
+{id:90,status:'free'},
+
+{id:91,status:'free'},
+{id:92,status:'sold'},
+{id:93,status:'free'},
+{id:94,status:'free'},
+{id:95,status:'reserve'},
+{id:96,status:'free'},
+{id:97,status:'free'},
+{id:98,status:'sold'},
+{id:99,status:'free'},
+{id:100,status:'free'}
+];
+
+const grid = document.getElementById('grid');
+
+plots.forEach(plot => {
+    const div = document.createElement('div');
+
+    div.className = `plot ${plot.status}`;
+    div.innerText = plot.id;
+
+    div.onclick = () => {
+        alert(`Участок №${plot.id}`);
+    };
+
+    grid.appendChild(div);
+});
+
+</script>
+
+</body>
+</html>
